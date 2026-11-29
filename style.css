@@ -22,43 +22,7 @@ footer .links{display:flex;gap:16px;align-items:center}
 .nav-icons{display:flex;gap:14px;align-items:center}
 .icon img{border-radius:4px}
 
-@media(max-width:760px){nav{gap:10px}nav .btn{padding:8px 12px}.photo{order:-1;max-width:none;aspect-ratio:4/3;justify-self:stretch}nav .opt{display:none}}
-
-/* projects: the stage stays put and one scroll moves to the next project */
-.tour{position:relative}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;transition:background-color .7s}
-.steps{margin-top:-100svh;pointer-events:none}
-.step{height:100svh}
-.slide{position:absolute;inset:0;display:grid;grid-template-columns:340px 1fr;gap:64px;align-items:center;padding:56px max(16px,calc((100vw - 1080px)/2));opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-.slide.on{opacity:1;visibility:visible}
-.note{background:var(--card);border:1.5px solid var(--line);padding:24px;transform:translateY(16px);transition:transform .6s}
-.slide.on .note{transform:none}
-.note .n{color:var(--accent);font-weight:700;font-size:14px}
-.note h3{font-size:26px;margin:4px 0 10px}
-.note p{margin:0 0 16px}
-.note small{display:block;color:#7A838E;margin-bottom:16px}
-.frame{width:100%;max-width:560px;aspect-ratio:4/3;justify-self:center;background:var(--c);padding:20px;transform:translateY(8%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.frame span{display:grid;place-items:center;height:100%;background:#ffffffaa;color:var(--ink);font-size:14px}
-.slide.on .frame{transform:none}
-
-/* Orbit: navy background and the rings are the orbits */
-.geo{position:absolute;inset:0;width:100%;height:100%;fill:none;opacity:0;transition:opacity .7s}
-.geo circle.ring{stroke:#ffffff30;stroke-width:1.5}
-.geo text{fill:#F4F6FA;font:600 15px "Public Sans",sans-serif;text-anchor:middle}
-.geo .trail{fill:none;stroke:url(#tg);stroke-width:3;stroke-linecap:round}
-.geo .link{stroke:#F97316;stroke-width:1.5;stroke-dasharray:4 6;opacity:.7}
-.geo text.you{fill:#1E3A5F;font-size:22px;font-weight:700}
-.stage[data-p="1"]{background:#1E3A5F}
-.stage[data-p="1"] .geo{opacity:1}
-
-@media(max-width:860px){
-.slide{grid-template-columns:1fr;gap:20px;padding:72px 16px 24px;align-content:center}
-.frame{order:-1;max-height:38svh}
-article.slide:first-of-type{align-content:end}
-.geo{transform:translateY(-16%)}
-.note{padding:18px}}
-@media(prefers-reduced-motion:reduce){.tour *{transition:none!important}}
-.totop{text-decoration:none;font-weight:600}
+@media(max-width:760px){nav{gap:10px}nav .btn{padding:8px 12px}nav .opt{display:none}}
 
 /* home hero */
 .hero{position:relative;overflow:hidden;min-height:calc(100svh - 80px);display:flex;align-items:center;background:linear-gradient(180deg,#F1F3F5 0%,#E3ECF9 100%);border-bottom:1px solid var(--line)}
@@ -81,8 +45,8 @@ article.slide:first-of-type{align-content:end}
 .hero-text{max-width:none;padding:8px 0 56px}}
 
 /* Query: green background and a small mock of question -> SQL -> answer */
-.stage[data-p="2"]{background-color:#0a6b4d;background-image:linear-gradient(#ffffff26 1px,transparent 1px),linear-gradient(90deg,#ffffff26 1px,transparent 1px);background-size:100% 28px,104px 100%}
-.qmock{display:block;justify-self:center;width:100%;max-width:540px;background:#fff;border-radius:10px;padding:24px;box-shadow:0 24px 50px -24px #00000080;color:#1c1b19;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.viz.query{background-color:#0a6b4d;background-image:linear-gradient(#ffffff26 1px,transparent 1px),linear-gradient(90deg,#ffffff26 1px,transparent 1px);background-size:100% 28px,104px 100%}
+.qmock{width:78%;background:#fff;border-radius:10px;padding:20px;box-shadow:0 24px 50px -24px #00000080;color:#1c1b19;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .qmock .file{display:inline-block;font:12.5px ui-monospace,"SF Mono",Menlo,monospace;background:#e1f0e9;color:#0a6b4d;padding:3px 9px;border-radius:4px}
 .qmock .q{font-size:20px;font-weight:600;margin:14px 0 10px;color:#1c1b19}
 .qmock pre{margin:0 0 12px;background:#efede7;padding:10px 12px;border-radius:6px;font:12.5px/1.6 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap}
@@ -92,21 +56,43 @@ article.slide:first-of-type{align-content:end}
 .qmock .bar{width:50%;padding:8px 14px}
 .qmock .bar span{display:block;height:8px;border-radius:4px;background:#0a6b4d;width:var(--w)}
 .qmock .num{text-align:right;font-variant-numeric:tabular-nums}
-.qmock>*{opacity:0}
-.slide.on .qmock>*{animation:qin .5s ease-out forwards}
-.slide.on .qmock>:nth-child(2){animation-delay:.25s}
-.slide.on .qmock>:nth-child(3){animation-delay:.6s}
-.slide.on .qmock>:nth-child(4){animation-delay:1s}
-.slide.on .qmock .bar span{animation:qgrow .7s 1.1s ease-out backwards}
+.card.front .qmock>*{animation:qin .5s ease-out backwards}
+.card.front .qmock>:nth-child(2){animation-delay:.25s}
+.card.front .qmock>:nth-child(3){animation-delay:.6s}
+.card.front .qmock>:nth-child(4){animation-delay:1s}
+.card.front .qmock .bar span{animation:qgrow .7s 1.1s ease-out backwards}
 @keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes qgrow{from{width:0}}
-@media(max-width:860px){.qmock{order:-1;padding:16px}.qmock .q{font-size:17px}}
+
 @media(prefers-reduced-motion:reduce){.qmock>*{opacity:1;animation:none!important}.qmock .bar span{animation:none!important}}
 
-/* the intro is the first layer of the pinned stage, so it cross-fades into Orbit like Orbit does into Query */
-.hero-slide{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:var(--bg)}
-.hero-slide>.wrap{width:100%}
-.hero-slide .hero{flex:1;min-height:0}
-@media(max-width:640px){.hero-slide nav{padding:14px 0}.hero-slide .hero .photo{aspect-ratio:auto;height:26svh}.hero-slide .hero-text{padding:0 0 16px}.hero-slide .hero h1{font-size:42px;margin-bottom:10px}.hero-slide .tag{font-size:15.5px;margin-bottom:12px}.hero-slide .lede{line-height:1.5;font-size:16px}.hero-slide .btns{margin-top:18px;gap:10px}.hero-slide .pill{padding:11px 18px;font-size:15px}.hero-slide .social{margin-top:18px}}
-@media(max-width:640px) and (max-height:620px){.hero-slide .lede{display:none}}
-@media(max-width:860px){.slide:not(.hero-slide){padding:20px 16px;gap:14px}.qmock table tr:nth-child(n+4){display:none}.qmock pre{margin-bottom:8px}.qmock .q{margin:10px 0 8px}.note{padding:16px}.note p{margin-bottom:12px;font-size:16px;line-height:1.5}.note small{margin-bottom:12px}.note h3 img{height:36px}}
+
+/* projects: a row of big cards on a gently curved ring */
+.work{padding:72px 0 56px;overflow:hidden}
+.work-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.work-head h2{font-size:clamp(32px,3.4vw,44px);margin:0}
+.arrows{display:flex;gap:10px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid #D6DCE6;background:#fff;color:#14295B;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #14295B14}
+.arrow:hover{border-color:#14295B}
+.arrow:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.carousel{--w:clamp(280px,46vw,660px);perspective:2200px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.carousel:active{cursor:grabbing}
+.track{position:relative;height:calc(var(--w)*.68 + 96px);transform-style:preserve-3d}
+.card{position:absolute;left:50%;top:0;width:var(--w);text-decoration:none;color:inherit;will-change:transform;-webkit-user-drag:none}
+.card:focus-visible{outline:none}
+.card:focus-visible .viz{outline:3px solid var(--accent);outline-offset:4px}
+.viz{position:relative;aspect-ratio:1/.68;border-radius:18px;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 60px -30px #14295B66}
+.viz.orbit{background:#1E3A5F}
+.viz .geo{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:16px 4px 0;font-size:16px;line-height:1.4;transition:opacity .4s}
+.cap strong{color:#14295B;font-size:17px}
+.cap span{color:#6B7380}
+.card:not(.front) .cap{opacity:.45}
+.hint{margin:10px auto 0;font-size:14px;color:#7A838E;text-align:center}
+@media(max-width:760px){.carousel{--w:80vw}.work{padding:52px 0 40px}.qmock{width:86%;padding:12px}.qmock .q{font-size:14px;margin:8px 0 6px}.qmock pre{font-size:10px;padding:7px 9px;margin-bottom:6px}.qmock table{font-size:12px}.qmock td{padding:4px 0}.qmock table tr:nth-child(n+4){display:none}.qmock .file{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}}
+.geo circle.ring{stroke:#ffffff30;stroke-width:1.5}
+.geo text{fill:#F4F6FA;font:600 15px "Public Sans",sans-serif;text-anchor:middle}
+.geo .trail{fill:none;stroke:url(#tg);stroke-width:3;stroke-linecap:round}
+.geo text.you{fill:#1E3A5F;font-size:22px;font-weight:700}
