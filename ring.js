@@ -1,4 +1,4 @@
-// Projects on the inside of a turning cylinder.
+// Projects on the outside of a turning cylinder, the front card biggest.
 // Scrolling through the dark section turns the ring one full lap; dragging,
 // swiping sideways or a trackpad side-scroll turns it too. Each card is cut
 // into thin vertical strips, each placed on the curve, so the card bends.
@@ -42,15 +42,15 @@
   let W, R, A, SW, Y; // card width, radius, angle per card, strip width, vertical offset
   function size() {
     const vw = ring.clientWidth, vh = ring.clientHeight;
-    W = vw < 760 ? vw * 0.74 : Math.min(vw * 0.35, 640, (vh * 0.66 - 50) * 1.6);
-    R = W * 1.55;
+    W = vw < 760 ? vw * 0.74 : Math.min(vw * 0.4, 700, (vh * 0.72 - 50) * 1.6);
+    R = W * 1.7;
     A = (W * 1.06) / R;
     SW = W / S;
     Y = -(W / 1.6) / 2 - 18;
     ring.style.perspective = `${R * 1.3}px`;
     for (const s of strips) {
       s.el.style.width = `${SW + 1}px`;           // 1px overlap hides seams
-      s.el.style.height = `${W / 1.6 + 64}px`;
+      s.el.style.height = `${W / 1.6 + 110}px`;
       s.face.style.width = `${W}px`;
       s.face.style.left = `${-s.k * SW}px`;
     }
@@ -69,9 +69,9 @@
   function draw() {
     for (const s of strips) {
       const t = wrap(s.card - pos) * A + ((s.k + 0.5) / S - 0.5) * (W / R);
-      if (Math.abs(t) > 1.5) { s.el.style.visibility = 'hidden'; continue; }
+      if (Math.abs(t) > 1.35) { s.el.style.visibility = 'hidden'; continue; }
       s.el.style.visibility = 'visible';
-      s.el.style.transform = `translate3d(${R * Math.sin(t) - SW / 2}px,${Y}px,${R * (1 - Math.cos(t))}px) rotateY(${-t}rad)`;
+      s.el.style.transform = `translate3d(${R * Math.sin(t) - SW / 2}px,${Y}px,${R * (Math.cos(t) - 1)}px) rotateY(${t}rad)`;
     }
   }
   function tick() {

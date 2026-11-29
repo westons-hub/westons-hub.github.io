@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900"><defs><linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb23f" stop-opacity=".62"/><stop offset="1" stop-color="#ffb23f" stop-opacity="0"/></linearGradient><linearGradient id="gI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7f93" stop-opacity=".3"/><stop offset="1" stop-color="#5d7f93" stop-opacity="0"/></linearGradient><filter id="gl" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1440" height="900" fill="#06111a"/>
+<g stroke="#122a38" stroke-width="2"><line x1="0" y1="60" x2="1440" y2="60"/><line x1="0" y1="150" x2="1440" y2="150"/><line x1="0" y1="240" x2="1440" y2="240"/><line x1="0" y1="330" x2="1440" y2="330"/><line x1="0" y1="420" x2="1440" y2="420"/><line x1="0" y1="510" x2="1440" y2="510"/><line x1="0" y1="600" x2="1440" y2="600"/><line x1="0" y1="690" x2="1440" y2="690"/><line x1="0" y1="780" x2="1440" y2="780"/><line x1="0" y1="870" x2="1440" y2="870"/></g>
+<g transform="translate(0 470) scale(1.2203)">
+<path d="M 58.1 251.8 C 117.4 251.8 117.4 231.8 176.8 231.8 C 210.5 231.8 210.5 213.0 244.3 213.0 C 280.7 213.0 280.7 201.6 317.1 201.6 C 373.1 201.6 373.1 197.4 429.0 197.4 L 429.0 278.0 L 58.1 278.0 Z" fill="url(#gI)"/><path d="M 58.1 251.8 C 117.4 251.8 117.4 231.8 176.8 231.8 C 210.5 231.8 210.5 213.0 244.3 213.0 C 280.7 213.0 280.7 201.6 317.1 201.6 C 373.1 201.6 373.1 197.4 429.0 197.4" fill="none" stroke="#7f9fb2" stroke-width="2.5" opacity=".8"/>
+<path d="M 785.0 43.1 C 840.9 43.1 840.9 64.6 896.9 64.6 C 933.3 64.6 933.3 102.2 969.7 102.2 C 1003.5 102.2 1003.5 187.7 1037.2 187.7 C 1096.6 187.7 1096.6 200.0 1155.9 200.0 L 1155.9 278.0 L 785.0 278.0 Z" fill="url(#gO)"/><path d="M 785.0 43.1 C 840.9 43.1 840.9 64.6 896.9 64.6 C 933.3 64.6 933.3 102.2 969.7 102.2 C 1003.5 102.2 1003.5 187.7 1037.2 187.7 C 1096.6 187.7 1096.6 200.0 1155.9 200.0" fill="none" stroke="#ffb23f" stroke-width="3" filter="url(#gl)"/>
+</g>
+<line x1="741" y1="330" x2="741" y2="809" stroke="#35d6e8" stroke-width="2.5" stroke-dasharray="3 7"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="22">
+<text x="723" y="794" fill="#5a7e92" text-anchor="end">inside Argentina</text>
+<text x="759" y="794" fill="#5a7e92">high seas</text>
+<text x="741" y="318" fill="#35d6e8" text-anchor="middle">0 km · the 200-mile limit</text>
+<text x="975" y="576" fill="#8aa4b3">lit boats per night</text>
+</g>
+<text x="975" y="521" font-family="'Avenir Next Condensed','Arial Narrow','Helvetica Neue',sans-serif" font-weight="600" font-size="44" fill="#ffb23f">77.3</text>
+<text x="720.0" y="210" text-anchor="middle" font-family="'Avenir Next Condensed','Arial Narrow','Helvetica Neue',sans-serif" font-weight="600" font-size="118" letter-spacing="-2" fill="#ffeccb">Going dark at the line</text>
+<text x="720.0" y="262" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="22" fill="#6e8b9e">46°S, 60°W  /  Feb – Mar 2019  /  VIIRS · AIS · GEBCO</text>
+</svg>
