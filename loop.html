@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loop · Weston Jackson</title>
+<meta name="description" content="Loop, a Mac app by Fisher Pratt and Weston Jackson, turns your desktop into a live home screen with your classes, calendar, to-dos and weather.">
+<link rel="icon" href="loop/loop-icon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=40">
+<style>
+.lp-hero{padding:clamp(28px,6svh,72px) 0 clamp(28px,5svh,56px);display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,4vw,64px);align-items:end}
+.lp-name{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.lp-name img{width:56px;height:56px;border-radius:14px;display:block}
+.lp-name b{font:400 30px/1 var(--serif)}
+.lp-hero h1{font-size:clamp(52px,7vw,112px);line-height:.92;letter-spacing:-.03em}
+.lp-hero .lede{margin:0 0 14px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:40ch}
+.lp-hero .meta{margin:0;font-size:14px;color:var(--ink-2)}
+.shot{margin:0;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
+.sec{border-top:1px solid var(--line);padding:clamp(48px,9svh,96px) 0}
+.sec h2{font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.02em;margin:0 0 14px}
+.sec p{margin:0 0 14px;max-width:52ch;color:var(--ink-2);font-size:18px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps li{border-top:2px solid var(--amber);padding-top:16px}
+.steps b{display:block;font:400 26px/1.1 var(--serif);margin:6px 0 8px}
+.steps .no{font:400 20px/1 var(--serif);color:var(--amber-deep)}
+.steps p{font-size:16px;margin:0}
+.row{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,64px);align-items:center}
+.row.flip .copy{order:2}
+.groups{list-style:none;margin:18px 0 0;padding:0;columns:2;column-gap:28px;font-size:15px;color:var(--ink-2)}
+.groups li{break-inside:avoid;margin:0 0 10px}
+.groups b{color:var(--ink);font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.soon{display:inline-block;font-size:13px;font-weight:600;color:var(--amber-deep);border:1px solid var(--amber);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.priv{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.priv li{border-top:1px solid var(--line);padding-top:14px;color:var(--ink-2)}
+.faq details{border-top:1px solid var(--line);padding:16px 0;max-width:760px}
+.faq summary{cursor:pointer;font:400 24px/1.2 var(--serif);list-style:none}
+.faq summary::after{content:"+";float:right;color:var(--amber-deep)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.credit{font:400 clamp(28px,3vw,40px)/1.2 var(--serif);margin:0}
+@media(max-width:760px){.lp-hero,.row{grid-template-columns:1fr}.row.flip .copy{order:0}.steps,.priv,.trio{grid-template-columns:1fr}.groups{columns:1}}
+</style>
+</head><body>
+<div class="wrap">
+<nav class="bar" aria-label="Main"><a class="mark" href="index.html">W. Jackson</a><a href="index.html#work">Work</a><a href="about.html">About</a><a href="Weston_Jackson_Resume.pdf">Résumé</a></nav>
+
+<header class="lp-hero">
+<div>
+<p class="lp-name"><img src="loop/loop-icon.png" alt="" width="56" height="56"><b>Loop</b></p>
+<h1>Your whole week, right on your desktop.</h1>
+</div>
+<div>
+<p class="lede">Loop turns your Mac's wallpaper into a live home screen: what's due, what's next on your calendar, the weather and your to-dos. It stays behind your windows, so it's there every time you glance at your desktop and never in the way.</p>
+<p class="meta">A Mac app by Fisher Pratt and Weston Jackson. Free, for macOS 11 (Big Sur) or newer. A Windows version is in the works.</p>
+</div>
+</header>
+<figure class="shot"><img src="loop/01-hero-mission-control.jpg" alt="Loop on a Mac desktop: the time, assignments, today's classes, progress rings, the next assignment and the weather over a sunset background" fetchpriority="high"></figure>
+
+<section class="sec" aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<ol class="steps">
+<li><span class="no">01</span><b>It's your wallpaper.</b><p>Loop sits on your desktop behind all your windows, on every display if you want.</p></li>
+<li><span class="no">02</span><b>Click to edit.</b><p>Choose Use Loop from the Loop icon in the menu bar to move things around, add widgets or change the look. Press Esc and it goes back behind your windows.</p></li>
+<li><span class="no">03</span><b>It keeps itself up to date.</b><p>Assignments, calendars, reminders and weather refresh on their own.</p></li>
+</ol>
+</section>
+
+<section class="sec row" aria-labelledby="students">
+<div class="copy"><h2 id="students">Made for students</h2><p>Assignments due this week, your next assignment, grades from Canvas, progress rings for the week, and a countdown to finals. Check things off right from your desktop.</p>
+<h2 style="font-size:clamp(30px,3vw,42px);margin-top:28px">Your calendar, at a glance</h2><p>Today, the week ahead and the month, with your classes, work shifts and plans. Loop reads Apple Calendar (including Google and Outlook accounts added to your Mac) and calendar links, and updates them by itself.</p></div>
+<figure class="shot"><img src="loop/02-home-planner-spread.jpg" alt="Loop's Planner Spread home, laid out like a paper planner with assignments, grades and the week" loading="lazy"></figure>
+</section>
+
+<section class="sec row flip" aria-labelledby="widgets">
+<div class="copy"><h2 id="widgets">Nearly 50 widgets</h2><p>Pick from 48 widgets in 10 groups:</p>
+<ul class="groups">
+<li><b>School:</b> grades, due this week, next assignment, progress rings, finals</li>
+<li><b>Career:</b> internship applications, your network, and a resume helper</li>
+<li><b>Calendar:</b> today, up next, the week and the month</li>
+<li><b>Planning:</b> countdowns, weekly to-dos, reminders and quick add</li>
+<li><b>Social:</b> messages, group projects, a shared sticky note and a gratitude jar</li>
+<li><b>Notes &amp; files:</b> class notes, what you learned, folders and quick links</li>
+<li><b>Money:</b> spending, budget, bills and savings goals</li>
+<li><b>Weather &amp; sky:</b> forecasts, the sun's path, the seasons, the solar system and your age on other planets</li>
+<li><b>Tools:</b> a calculator, a focus timer, background sounds and a habit tracker</li>
+<li><b>Fun &amp; games:</b> six quick games and a desk aquarium</li>
+</ul>
+<p style="margin-top:14px">Can't find the one you want? Describe a widget in your own words and Loop builds it with AI, then share it with a code.</p></div>
+<figure class="shot"><img src="loop/07-widget-gallery.jpg" alt="Loop's widget gallery, with groups like School, Career and Calendar down the side" loading="lazy"></figure>
+</section>
+
+<section class="sec" aria-labelledby="homes">
+<h2 id="homes">20 ready-made homes</h2>
+<p>Start from a template and make it yours: Mission Control for heavy weeks, Planner Spread laid out like a paper planner, Night Owl with the solar system and the night sky, Deep Water with a big aquarium, Exam Mode with a countdown to the test, and 15 more.</p>
+<div class="trio">
+<figure class="shot"><img src="loop/03-home-night-owl.jpg" alt="The Night Owl home: the solar system and the night sky" loading="lazy"><figcaption>Night Owl</figcaption></figure>
+<figure class="shot"><img src="loop/04-home-deep-water.jpg" alt="The Deep Water home, with a large aquarium" loading="lazy"><figcaption>Deep Water</figcaption></figure>
+<figure class="shot"><img src="loop/06-home-sidebar.jpg" alt="A home with widgets stacked in a sidebar" loading="lazy"><figcaption>Sidebar</figcaption></figure>
+</div>
+</section>
+
+<section class="sec row" aria-labelledby="look">
+<div class="copy"><h2 id="look">Make it look like you</h2><p>A live sky that follows the real weather and time of day, flowing color ribbons, soft fades, or your own photo. Loop has 95 themes, so you can make it as calm or as bold as you like. Keep separate homes for school, work and weekends, each with its own background.</p></div>
+<figure class="shot"><img src="loop/08-backgrounds-and-themes.jpg" alt="Loop's background and theme picker" loading="lazy"></figure>
+</section>
+
+<section class="sec row flip" aria-labelledby="together">
+<div class="copy"><h2 id="together">Better together</h2><p>Split up a group project and see who has what, share a sticky note, keep a gratitude jar together, or play a game for two.</p>
+<h2 style="font-size:clamp(30px,3vw,42px);margin-top:28px">Study breaks</h2><p>Play the daily five-letter word game, Merge, Pipes and more, or watch the fish in your desk aquarium.</p></div>
+<figure class="shot"><img src="loop/09-group-project.jpg" alt="A group project widget showing who is doing which part" loading="lazy"></figure>
+</section>
+
+<section class="sec row" aria-labelledby="ask">
+<div class="copy"><span class="soon">Coming soon</span><h2 id="ask">Ask Loop</h2><p>Ask your own AI about your week: "What's due this week?" or "When should I work out?" Connect Claude, ChatGPT or Gemini and Loop answers from your calendar, assignments, habits and weather. When it suggests something, like a workout on Saturday at 10, tap Add and it's on your calendar.</p><p>You choose what it can see. Notes and money stay off unless you turn them on.</p></div>
+<figure class="shot"><img src="loop/10-ask-loop-coming-soon.jpg" alt="Ask Loop answering a question about the week, an upcoming feature" loading="lazy"><figcaption>Coming in the next update, along with new aquarium tanks.</figcaption></figure>
+</section>
+
+<section class="sec" aria-labelledby="privacy">
+<h2 id="privacy">Private by default</h2>
+<ul class="priv">
+<li>Your board stays on your own Mac.</li>
+<li>Passwords and keys for Canvas and AI services are kept in your Mac's Keychain, never in Loop's files.</li>
+<li>AI features only send what you allow, and only to the AI service you pick.</li>
+</ul>
+</section>
+
+<section class="sec faq" aria-labelledby="faq">
+<h2 id="faq">Questions</h2>
+<details><summary>Is Loop free?</summary><p>Yes.</p></details>
+<details><summary>Does it work with Canvas?</summary><p>Yes. Connect Canvas from the Loop menu, and your assignments and grades show up by themselves.</p></details>
+<details><summary>Does it work with Google Calendar or Outlook?</summary><p>Yes. Add the account to your Mac (System Settings › Internet Accounts) and connect your Mac's calendars, or paste a calendar link. Changes show up by themselves.</p></details>
+<details><summary>Can I use it on more than one screen?</summary><p>Yes. Turn on Show on All Displays in the Loop menu.</p></details>
+<details><summary>Does it open when my Mac starts?</summary><p>It can. Turn on Open at Login in the Loop menu.</p></details>
+<details><summary>Is there a Windows version?</summary><p>It's in the works.</p></details>
+</section>
+
+<section class="sec"><p class="credit">Loop is built by Fisher Pratt and Weston Jackson.</p></section>
+</div>
+
+<footer><div class="wrap"><p><a class="totop" href="index.html">Weston Jackson</a></p><div class="links"><a href="https://www.linkedin.com/in/weston-jackson42/">LinkedIn</a><a href="https://github.com/westons-hub">GitHub</a><a href="https://www.youtube.com/channel/UCnmhHrcaIe1yvk1Fe79Xd9g">YouTube</a><a href="mailto:westonsdesk@gmail.com">Email</a><a href="Weston_Jackson_Resume.pdf">Résumé</a></div></div></footer>
+</body></html>

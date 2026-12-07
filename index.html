@@ -1,37 +1,381 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weston Jackson</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Playfair+Display:wght@700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=36">
+<meta name="description" content="Weston Jackson: strategy student at BYU who builds small tools, including Orbit, Query and Going dark at the line, plus the Loop app.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=40">
+<script>document.documentElement.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pre');setTimeout(()=>document.documentElement.classList.remove('pre'),2500)}</script>
+<style>
+/* ---------- opening ---------- */
+.open{position:relative;min-height:calc(100svh - 72px);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr auto;column-gap:clamp(12px,2vw,28px);padding-bottom:clamp(28px,5svh,56px)}
+.name{grid-column:1/-1;grid-row:1;align-self:center;position:relative;z-index:2;font-size:clamp(76px,15.2vw,232px);line-height:.84;letter-spacing:-.035em;margin:0;padding-top:2svh;color:var(--ivory);mix-blend-mode:difference}
+.name{cursor:default}
+.name:focus-visible{outline:2px solid var(--amber);outline-offset:8px}
+.name .line{display:block;padding-bottom:.14em;margin-bottom:-.08em}
+.name .mask{overflow:hidden}            /* "Weston" rises from behind this tight mask */
+.name .line+.line{padding-left:18%}
+.name .t,.name .l{display:inline-block}
+.photo{grid-column:7/12;grid-row:1;align-self:center;position:relative;z-index:1;margin:0;aspect-ratio:3/4;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:58% 36%;display:block;transform:scale(1.14)}   /* a bold crop: face and ridge */
+.replay{grid-column:9/13;grid-row:2;align-self:end;justify-self:end;display:flex;align-items:center;gap:8px;font:500 14px var(--sans);color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.replay:hover{color:var(--ink);border-color:var(--ink)}
+.replay[hidden]{display:none}
+.pre .name,.pre .photo,.pre .hero-plate,.pre .bar,.pre .intro,.pre .replay{visibility:hidden}
+.bar a{display:inline-block}
+.hero-plate{grid-column:7/12;grid-row:1;align-self:center;aspect-ratio:3/4;background:#E3CFAA;transform:translate(clamp(12px,1.6vw,22px),clamp(12px,1.6vw,22px));z-index:0}
+.jump .ln{border-bottom:0;padding-bottom:3px;background:linear-gradient(var(--amber),var(--amber)) 0 100%/100% 1.5px no-repeat}
+.replay span{display:inline-block}
+.intro{grid-column:1/6;grid-row:2;align-self:end;position:relative;z-index:2}
+.intro p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin:0 0 20px;max-width:30ch}
+.jump{display:flex;gap:26px;flex-wrap:wrap}
+
+@keyframes settle{from{transform:scale(1.16)}}
+
+/* ---------- work: one large project at a time ---------- */
+.work{padding:clamp(40px,7svh,96px) 0 clamp(48px,8svh,104px);border-top:1px solid var(--line)}
+.work-head{position:relative;display:flex;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,5svh,56px);padding-bottom:clamp(18px,3svh,28px)}
+.work-head .rule{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--amber);transform-origin:0 50%}
+.work-head h2 .m{display:inline-block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;vertical-align:bottom}
+.work-head h2 .m>span{display:inline-block}
+.work-head h2{font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.03em;margin-right:auto;white-space:nowrap}
+.count{margin:0;font:400 clamp(22px,2vw,28px)/1 var(--serif);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.count b{font-weight:400;color:var(--ink)}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:400 24px/1 var(--serif);cursor:pointer;transition:background .2s,color .2s}
+.ctrl button:hover{background:var(--ink);color:var(--ivory)}
+.slides{list-style:none;margin:0;padding:0}
+.proj{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px);align-items:center}
+.proj .text{order:-1}
+.kind{font-size:14px;color:var(--amber-deep);font-weight:500;margin:0 0 14px}
+.proj h3{font-size:clamp(44px,5vw,76px);line-height:.95;letter-spacing:-.02em;margin:0 0 18px}
+.proj .desc{margin:0 0 26px;max-width:36ch;color:var(--ink-2);font-size:18px;line-height:1.55}
+.proj .go{display:flex;gap:24px;flex-wrap:wrap;margin:0}
+.art{position:relative;margin:0 clamp(10px,1.6vw,22px) clamp(10px,1.6vw,22px) 0;aspect-ratio:16/10;width:min(calc(100% - clamp(10px,1.6vw,22px)),calc(54svh * 1.6));justify-self:end}
+.art .plate{position:absolute;inset:0;transform:translate(clamp(10px,1.6vw,22px),clamp(10px,1.6vw,22px));background:#E3CFAA}
+.art .frame{position:absolute;inset:0;overflow:hidden;background:var(--c)}
+.art .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.art .frame.logo{container-type:size;display:grid;align-items:center;padding:0 0 12% 7%;background:linear-gradient(180deg,#3D2F6E 0%,#5E4278 25%,#9F587A 52%,#CE6F75 76%,#E98561 100%)}
+.art .frame.logo .mark{margin:0;font:800 27cqw/1 var(--sans);letter-spacing:-.05em;color:#fff;white-space:nowrap;text-shadow:0 .04em .2em #2a1a4033;will-change:transform;transition:transform .5s var(--ease)}
+.art .frame.logo .mark .o{color:transparent;-webkit-text-stroke:.018em #fff;text-shadow:none}
+.js .proj.on .frame.logo .mark{animation:settle 1.3s var(--ease) .06s backwards}
+.art .inset{position:absolute;right:calc(-1 * clamp(10px,2.4vw,36px));bottom:calc(-1 * clamp(18px,3.2svh,40px));width:var(--w,34%);margin:0;background:var(--paper);padding:6px;box-shadow:0 22px 44px -20px #00000080;will-change:transform}
+.art .inset img{display:block;width:100%;height:auto}
+.art .frame img,.art .inset{transition:transform .5s var(--ease)}
+
+/* desktop with JS: slides share one spot; the art changes in layers while the text stays put */
+@media(min-width:761px){
+.js .slides{display:grid}
+.js .proj{grid-area:1/1;visibility:hidden}
+.js .proj.on,.js .proj.off{visibility:visible}
+.js .proj.on{z-index:2}
+.js .proj.off{z-index:1}
+.js .proj.off .text{opacity:0;transition:opacity .2s}
+.js .proj.on .plate{animation:plate .9s var(--ease) both}
+.js .proj.on .frame{animation:wipe .95s var(--ease) .06s both}
+.js .proj.on .frame img{animation:settle 1.3s var(--ease) .06s backwards}
+.js .proj.on .inset{animation:chip .8s var(--ease) .4s backwards}
+.js .proj.on .text>*{animation:up .6s var(--ease) both}
+.js .proj.on .text>:nth-child(2){animation-delay:.06s}.js .proj.on .text>:nth-child(3){animation-delay:.12s}.js .proj.on .text>:nth-child(4){animation-delay:.18s}
+.js .back .proj.on .frame{animation-name:wipeback}
+.js .first .proj.on *{animation:none!important}
+}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes wipeback{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes plate{from{transform:translate(0,0);opacity:0}}
+@keyframes chip{from{opacity:0;transform:translateY(22px)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.hint{margin:clamp(28px,4svh,44px) 0 0;font-size:14px;color:var(--ink-2)}
+
+/* phones and no-JS: a simple stack */
+@media(max-width:760px){
+.open{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;min-height:0;padding-top:4px}
+.name{grid-row:2;font-size:clamp(64px,21vw,120px);margin-top:-.42em;padding-top:0}
+.name .line+.line{padding-left:12%}
+.photo,.hero-plate{grid-column:1;grid-row:1;width:72%;justify-self:end;aspect-ratio:3/4}
+.hero-plate{transform:translate(-10px,10px)}
+.intro{grid-column:1;grid-row:3;margin-top:26px}
+.replay{grid-column:1;grid-row:4;justify-self:start;margin-top:20px}
+.ctrl,.count,.hint{display:none}
+.work-head{margin-bottom:24px}
+.work-head h2{white-space:normal}
+.art{width:auto;justify-self:stretch}
+.slides{display:grid;gap:56px}
+.proj{grid-template-columns:1fr;gap:22px}
+.proj .text{order:0}
+.art{margin-bottom:34px}
+.art .inset{right:6px;bottom:-30px}
+}
+html:not(.js) .ctrl,html:not(.js) .count,html:not(.js) .hint{display:none}
+html:not(.js) .slides{display:grid;gap:72px}
+
+@media(prefers-reduced-motion:reduce){
+.art .frame img,.art .inset{transition:none}
+.js .proj *{animation:none!important}
+}
+</style>
 </head><body>
 
-<div class="wrap"><nav><a class="logo" href="index.html">Weston Jackson</a><a class="opt" href="about.html">About</a><a class="opt" href="orbit.html">Orbit</a><a class="opt" href="query.html">Query</a><a class="opt" href="going-dark/index.html">Going dark</a><a class="btn" href="Weston_Jackson_Resume.pdf">Resume</a></nav></div>
-<section class="hero">
-<div class="wrap hero-in"><div class="hero-text">
-<p class="hello">Hello, I'm</p>
-<h1>Weston Jackson</h1>
-<p class="tag">Strategy Student | Product Builder | World Traveler</p>
-<p class="lede">I build simple tools that help people connect. Growing up abroad and traveling the world taught me how much one good connection can change.</p>
-<div class="btns"><a class="pill fill" href="about.html">About Me</a><a class="pill" href="Weston_Jackson_Resume.pdf" download>Download Resume</a></div>
-<div class="social"><a href="https://www.linkedin.com/in/weston-jackson42/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="https://github.com/westons-hub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a><a href="https://www.youtube.com/channel/UCnmhHrcaIe1yvk1Fe79Xd9g" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.77-1.77C18.27 5 12 5 12 5s-6.27 0-7.83.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.77 1.77C5.73 19 12 19 12 19s6.27 0 7.83-.43a2.5 2.5 0 0 0 1.77-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="mailto:westonsdesk@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a></div></div></div>
-<img class="photo" src="photos/mountain-selfie.jpg" alt="Weston taking a selfie on a mountain ridge above a valley and a lake">
-</section>
+<div class="wrap">
+<nav class="bar" aria-label="Main"><a class="mark" href="index.html">W. Jackson</a><a href="#work">Work</a><a href="about.html">About</a><a href="Weston_Jackson_Resume.pdf">Résumé</a></nav>
+
+<header class="open">
+<h1 class="name" aria-label="Weston Jackson" tabindex="0">
+<span class="line mask" aria-hidden="true"><span class="t" data-w1><span class="l">W</span><span class="l">e</span><span class="l">s</span><span class="l">t</span><span class="l">o</span><span class="l">n</span></span></span>
+<span class="line" aria-hidden="true" data-w2><span class="l">J</span><span class="l">a</span><span class="l">c</span><span class="l">k</span><span class="l">s</span><span class="l">o</span><span class="l">n</span></span>
+</h1>
+<span class="hero-plate" aria-hidden="true"></span>
+<figure class="photo"><img src="photos/mountain-selfie.jpg" alt="Weston on a mountain ridge above a valley and a small lake" fetchpriority="high"></figure>
+<div class="intro">
+<p>Strategy student at BYU. I build tools that help people connect and find answers.</p>
+<div class="jump"><a class="ln" href="#work">See the work</a><a class="ln" href="about.html">About me</a><a class="ln" href="Weston_Jackson_Resume.pdf">Résumé</a></div>
+</div>
+<button class="replay" type="button" id="replay" hidden><span aria-hidden="true">↺</span> Replay</button>
+</header>
+</div>
 
 <section id="work" class="work" aria-labelledby="work-title">
-<div class="work-pin">
-<header class="work-head">
-<p class="kicker">Selected work</p>
-<h2 id="work-title">Things I've built</h2>
-</header>
-<div class="ring" aria-hidden="true"><div class="space"></div></div>
-<ul class="projects">
-<li data-img="cards/orbit.svg" data-tag="JavaScript"><a href="orbit.html"><b>Orbit</b> <span>Map who you know and find the best introduction into any company</span></a></li>
-<li data-img="cards/query.svg" data-tag="JavaScript · DuckDB"><a href="query.html"><b>Query</b> <span>Answers from your spreadsheets, with or without SQL</span></a></li>
-<li data-img="cards/going-dark.svg?v=2" data-tag="Satellite data"><a href="going-dark/index.html"><b>Going dark at the line</b> <span>Squid boats that switch off their trackers at Argentina's 200-mile limit</span></a></li>
+<div class="wrap">
+<div class="work-head">
+<h2 id="work-title"><span class="m"><span>Selected</span></span> <span class="m"><span>Work</span></span></h2>
+<p class="count" aria-hidden="true"><b id="cur">01</b> / <span id="total">04</span></p>
+<i class="rule" aria-hidden="true"></i><div class="ctrl"><button type="button" id="prev" aria-label="Previous project">←</button><button type="button" id="next" aria-label="Next project">→</button></div>
+</div>
+
+<ul class="slides" id="slides" aria-live="polite">
+<li class="proj" style="--c:#1E3A5F">
+<figure class="art"><div class="plate"></div><div class="frame"><img src="cards/orbit.svg" alt="Orbit's map: you in the centre, with people and companies on rings around you"></div><figure class="inset" style="--w:40%"><img src="orbit/shots/map.webp" alt="Orbit's network graph: Alex in the middle, linked to people at Microsoft, Stanford and Deloitte" loading="lazy"></figure></figure>
+<div class="text">
+<p class="kind">Web app, JavaScript</p>
+<h3>Orbit</h3>
+<p class="desc">Turns the people you know into a map, then finds the best chain of introductions into the companies you want to work at.</p>
+<p class="go"><a class="ln" href="orbit.html">View project</a><a class="ln" href="https://github.com/westons-hub/network-map">Code</a></p>
+</div>
+</li>
+<li class="proj" style="--c:#0a6b4d">
+<figure class="art"><div class="plate"></div><div class="frame"><img src="cards/query.svg" alt="Query: a spreadsheet grid behind a question and its answer" loading="lazy"></div><figure class="inset" style="--w:30%"><img src="query-shots/ask.png" alt="Query building a question: total sales by month, with the SQL it writes and the answer table" loading="lazy"></figure></figure>
+<div class="text">
+<p class="kind">Data tool, JavaScript and DuckDB</p>
+<h3>Query</h3>
+<p class="desc">Drop in a spreadsheet, clean it up in one click, and get answers with or without SQL. Nothing leaves your browser.</p>
+<p class="go"><a class="ln" href="query.html">View project</a><a class="ln" href="https://github.com/westons-hub/query">Code</a></p>
+</div>
+</li>
+<li class="proj" style="--c:#0b2633">
+<figure class="art"><div class="plate"></div><div class="frame"><img src="cards/going-dark.svg?v=2" alt="Night-time satellite detections of fishing boats off Argentina" loading="lazy"></div><figure class="inset" style="--w:40%"><img src="going-dark/map.png" alt="Map of boat detections along Argentina's 200-mile line" loading="lazy"></figure></figure>
+<div class="text">
+<p class="kind">Research, satellite data</p>
+<h3>Going dark at the line</h3>
+<p class="desc">Squid boats that switch off their trackers at Argentina's 200-mile limit, found by matching night-time satellite detections with gaps in tracking data.</p>
+<p class="go"><a class="ln" href="going-dark/index.html">View project</a></p>
+</div>
+</li>
+<li class="proj" style="--c:#3E2B63">
+<figure class="art"><div class="plate"></div><div class="frame logo"><p class="mark" role="img" aria-label="Loop"><span class="o">LO</span>OP</p></div><figure class="inset" style="--w:40%"><img src="loop/01-hero-mission-control.jpg" alt="Loop on a Mac desktop: the time, assignments, today's classes, progress rings and the weather over a sunset background" loading="lazy"></figure></figure>
+<div class="text">
+<p class="kind">Your desktop, organized</p>
+<h3>Loop</h3>
+<p class="desc">Turns your Mac's desktop into a live home screen, with your classes, calendar, to-dos and weather sitting quietly behind your windows.</p>
+<p class="go"><a class="ln" href="loop.html">View project</a></p>
+</div>
+</li>
 </ul>
-<p class="work-hint">Scroll or drag to turn</p>
+<p class="hint">Use the arrows, or the ← and → keys.</p>
 </div>
 </section>
 
-<footer><div class="wrap"><p><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return false">Weston Jackson</a></p><div class="links"><a class="icon" href="https://www.linkedin.com/in/weston-jackson42/" aria-label="LinkedIn"><img src="icons/linkedin.webp" alt="" width="26" height="26"></a><a class="icon" href="https://github.com/westons-hub" aria-label="GitHub"><img src="icons/github.svg" alt="" width="28" height="28"></a><a class="icon" href="https://www.youtube.com/channel/UCnmhHrcaIe1yvk1Fe79Xd9g" aria-label="YouTube"><img src="icons/youtube.png" alt="" width="31" height="22"></a><a class="icon" href="mailto:westonsdesk@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26" fill="none" stroke="#14295B" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a><a href="Weston_Jackson_Resume.pdf">Resume</a></div></div></footer>
+<footer><div class="wrap"><p><a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return false">Weston Jackson</a></p><div class="links"><a href="https://www.linkedin.com/in/weston-jackson42/">LinkedIn</a><a href="https://github.com/westons-hub">GitHub</a><a href="https://www.youtube.com/channel/UCnmhHrcaIe1yvk1Fe79Xd9g">YouTube</a><a href="mailto:westonsdesk@gmail.com">Email</a><a href="Weston_Jackson_Resume.pdf">Résumé</a></div></div></footer>
 
-<script src="ring.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrambleTextPlugin.min.js"></script>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Opening: an animated editorial poster.
+// The intro, the "Mask" and "Stagger" moves, the signature curves and the build-then-finish pattern
+// are adapted from Museum of Motion (lib/motion/hero.ts, MOTION.md) by John Polacek:
+// https://github.com/johnpolacek/museum-of-motion
+// MIT License. Copyright (c) 2026 John Polacek. Permission is hereby granted, free of charge, to any person
+// obtaining a copy of this software and associated documentation files (the "Software"), to deal in the
+// Software without restriction, including without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions: The above copyright notice and this permission
+// notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED
+// "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+// COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+// TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+(()=>{
+  const html=document.documentElement,show=()=>html.classList.remove('pre');
+  if(reduce||!window.gsap||!window.CustomEase||!window.ScrollTrigger){show();return}   // rest state
+  const plugins=[CustomEase,ScrollTrigger];if(window.SplitText)plugins.push(SplitText);if(window.ScrambleTextPlugin)plugins.push(ScrambleTextPlugin);
+  gsap.registerPlugin(...plugins);
+  CustomEase.create('signature','M0,0 C0.2,1.5 0.35,1 1,1');          // entrances: fast, ~8% overshoot, settle
+  CustomEase.create('signature-exit','M0,0 C0.55,0 0.85,0.3 1,1');    // exits: no overshoot
+
+  const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+  const name=$('.name'),w1=name.querySelector('[data-w1]'),w2=[...name.querySelectorAll('[data-w2] .l')],letters=[...name.querySelectorAll('.l')];
+  const photo=$('.photo'),img=photo.querySelector('img'),plate=$('.hero-plate');
+  const mark=$('.bar .mark'),navLinks=$$('.bar a:not(.mark)');
+  const introP=$('.intro p'),jumps=$$('.jump .ln'),replayBtn=$('#replay'),replayIcon=replayBtn.querySelector('span');
+  const CLEAR='transform,transformOrigin,opacity,visibility,clipPath,backgroundSize,backgroundPosition,backgroundImage,backgroundRepeat';
+  let tl=null,settled=false,split=null;
+
+  // An amber underline that sweeps under a link and away (Museum of Motion's "Underline" move).
+  function sweep(t,el,at){
+    t.set(el,{backgroundImage:'linear-gradient(var(--amber),var(--amber))',backgroundRepeat:'no-repeat',backgroundPosition:'0% 100%',backgroundSize:'0% 1.5px'},at)
+     .to(el,{backgroundSize:'100% 1.5px',duration:.35,ease:'power2.out'},at)
+     .set(el,{backgroundPosition:'100% 100%'},at+.42)
+     .to(el,{backgroundSize:'0% 1.5px',duration:.3,ease:'signature-exit'},at+.42);
+  }
+
+  // Builds the paused intro; from-values apply at build, before the hero is shown.
+  function build(replay){
+    const touched=[w1,...w2,img,plate];
+    if(!replay)touched.push(mark,...navLinks,...jumps,replayBtn,replayIcon);
+    const t=gsap.timeline({paused:true,defaults:{overwrite:'auto'},onComplete:()=>{
+      gsap.set(touched,{clearProps:CLEAR});gsap.set(photo,{clearProps:'clipPath'});
+      if(split){split.revert();split=null}
+      settled=true}});
+    settled=false;
+    if(!replay){
+      // Top bar: the mark rises from behind its own line; the links drop in and an amber line sweeps under each.
+      t.from(mark,{yPercent:120,clipPath:'inset(0 0 100% 0)',duration:.7,ease:'signature',immediateRender:true},0);
+      t.from(navLinks,{y:-22,opacity:0,rotation:-6,transformOrigin:'0% 100%',duration:.6,ease:'signature',stagger:.07,immediateRender:true},.08);
+      navLinks.forEach((a,i)=>sweep(t,a,.45+i*.09));
+    }
+    // "Mask": Weston rises from behind its tight mask.
+    t.from(w1,{yPercent:110,duration:.9,ease:'signature',immediateRender:true},.15);
+    // "Stagger": Jackson's letters drop in one after another and bounce to rest.
+    t.from(w2,{yPercent:-70,autoAlpha:0,duration:.8,ease:'signature',stagger:.04,immediateRender:true},.43);
+    // The amber plate slides out from behind, then the photo opens through a rectangular mask.
+    t.from(plate,{x:0,y:0,scaleY:0,transformOrigin:'50% 100%',duration:.8,ease:'power3.inOut',immediateRender:true},.85);
+    t.fromTo(photo,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power3.inOut',immediateRender:true},1.0);
+    t.fromTo(img,{scale:1.32,yPercent:6},{scale:1.14,yPercent:0,duration:1.4,ease:'power3.out',immediateRender:true},1.0);
+    if(!replay){
+      // Intro: each line rises behind its own mask; the links slide in and their amber rules draw.
+      if(window.SplitText){
+        // Block reveal: an amber bar sweeps across each line; the words appear behind it as it leaves.
+        split=SplitText.create(introP,{type:'lines,words',aria:'auto'});
+        split.lines.forEach((line,i)=>{
+          const bar=document.createElement('span');bar.setAttribute('aria-hidden','true');
+          bar.style.cssText='position:absolute;left:0;top:.1em;bottom:.05em;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(0);pointer-events:none';
+          line.style.position='relative';line.appendChild(bar);
+          const words=line.querySelectorAll('div'),at=1.25+i*.14;
+          gsap.set(words,{opacity:0});   // hidden before the first frame
+          t.set(words,{opacity:0},0)
+           .to(bar,{scaleX:1,duration:.32,ease:'power3.in'},at)
+           .set(bar,{transformOrigin:'100% 50%'},at+.32)
+           .set(words,{opacity:1},at+.32)
+           .to(bar,{scaleX:0,duration:.38,ease:'power3.out'},at+.32)
+           .from(words,{x:-6,duration:.4,ease:'signature',stagger:.02},at+.32);
+        });
+      }else t.from(introP,{y:14,opacity:0,duration:.5,ease:'signature',immediateRender:true},1.25);
+      t.from(jumps,{x:-16,opacity:0,duration:.5,ease:'signature',stagger:.08,immediateRender:true},1.5);
+      t.fromTo(jumps,{backgroundSize:'0% 1.5px'},{backgroundSize:'100% 1.5px',duration:.5,ease:'power3.out',stagger:.08,immediateRender:true},1.65);
+      // Replay rises in and its arrow spins once.
+      t.from(replayBtn,{y:16,opacity:0,duration:.45,ease:'signature',immediateRender:true},1.9);
+      t.from(replayIcon,{rotation:-360,duration:.9,ease:'power3.out',immediateRender:true},1.9);
+    }
+    return t;
+  }
+  replayBtn.hidden=false;   // shown before the build: GSAP re-parents hidden elements to measure them
+  tl=build(false);show();tl.play();
+  replayBtn.addEventListener('click',()=>{
+    if(tl)tl.progress(1).kill();
+    gsap.fromTo(replayIcon,{rotation:0},{rotation:-360,duration:.7,ease:'power3.inOut',clearProps:'transform'});
+    tl=build(true);tl.play();
+  });
+
+  // Ripple: each hover or keyboard focus plays the next of three moves across the letters. Transforms only.
+  const moves=[
+    t=>t.to(letters,{yPercent:-10,duration:.22,ease:'power2.out',stagger:.035},0).to(letters,{yPercent:0,duration:.35,ease:'signature',stagger:.035},.16),                 // hop
+    t=>t.to(letters,{scaleY:.78,scaleX:1.1,transformOrigin:'50% 100%',duration:.18,ease:'power2.out',stagger:.03},0).to(letters,{scaleY:1,scaleX:1,duration:.4,ease:'signature',stagger:.03},.14), // squash
+    t=>t.to(letters,{rotation:-10,transformOrigin:'50% 100%',duration:.2,ease:'power2.out',stagger:.03},0).to(letters,{rotation:0,duration:.45,ease:'elastic.out(1,0.45)',stagger:.03},.15)  // tilt
+  ];
+  let rippling=null,nextMove=0;
+  function ripple(){
+    if(!settled||rippling)return;
+    rippling=gsap.timeline({onComplete:()=>{gsap.set(letters,{clearProps:'transform'});rippling=null}});
+    moves[nextMove](rippling);nextMove=(nextMove+1)%moves.length;
+  }
+  name.addEventListener('pointerenter',ripple);name.addEventListener('focus',ripple);
+
+  // Top-bar links scramble and resolve on hover or focus; their width is held so the bar doesn't move.
+  if(window.ScrambleTextPlugin)navLinks.forEach(a=>{
+    const text=a.textContent;let busy=false;
+    const go=()=>{if(!settled||busy)return;busy=true;a.style.width=a.getBoundingClientRect().width+'px';
+      gsap.to(a,{duration:.55,scrambleText:{text,chars:'abcdefghijklmnopqrstuvwxyz',speed:.6},onComplete:()=>{a.textContent=text;a.style.width='';busy=false}})};
+    a.addEventListener('pointerenter',go);a.addEventListener('focus',go);
+  });
+
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:761px)',()=>{
+    // The photo leans toward the pointer (desktop only); the plate moves the other way, for depth.
+    const hero=$('.open');
+    const xTo=gsap.quickTo(img,'xPercent',{duration:.8,ease:'power3'}),yTo=gsap.quickTo(img,'yPercent',{duration:.8,ease:'power3'});
+    const px=gsap.quickTo(plate,'xPercent',{duration:1,ease:'power3'}),py=gsap.quickTo(plate,'yPercent',{duration:1,ease:'power3'});
+    const move=e=>{if(!settled)return;const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;xTo(-x*3);yTo(-y*3);px(x*2.5);py(y*2.5)};
+    const leave=()=>{xTo(0);yTo(0);px(0);py(0)};
+    hero.addEventListener('pointermove',move);hero.addEventListener('pointerleave',leave);
+    // First scroll: the photo, its plate and the two lines of the name drift at different speeds. No pinning.
+    const lines=name.querySelectorAll('.line');
+    const drift=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}})
+      .to(photo,{yPercent:-16,ease:'none'},0).to(plate,{yPercent:-9,ease:'none'},0)
+      .to(lines[0],{xPercent:-5,ease:'none'},0).to(lines[1],{xPercent:4,ease:'none'},0).to(name,{yPercent:-6,ease:'none'},0);
+    return()=>{hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);drift.scrollTrigger?.kill();drift.kill();gsap.set([photo,plate,name,img,...lines],{clearProps:'transform'})};
+  });
+
+  // Handoff: "Selected Work" rises behind its masks as the amber rule draws across, then the counter and
+  // arrows pop in, and you're at the gallery.
+  const head=$('.work-head');
+  gsap.timeline({scrollTrigger:{trigger:head,start:'top 92%',end:'top 52%',scrub:true}})
+    .fromTo(head.querySelector('.rule'),{scaleX:0},{scaleX:1,ease:'power3.out'},0)
+    .fromTo(head.querySelectorAll('h2 .m>span'),{yPercent:110},{yPercent:0,ease:'signature',stagger:.12},0)
+    .fromTo(head.querySelectorAll('.count,.ctrl button'),{scale:.5,opacity:0},{scale:1,opacity:1,ease:'back.out(2)',stagger:.08},.25);
+})();
+
+// Work: one project at a time, with buttons and the arrow keys.
+(()=>{
+  const list=document.getElementById('slides'),slides=[...list.children],cur=document.getElementById('cur'),work=document.getElementById('work');
+  const wide=matchMedia('(min-width:761px)');
+  document.getElementById('total').textContent=String(slides.length).padStart(2,'0');
+  let i=0,timer;
+  function show(n,dir){
+    n=(n+slides.length)%slides.length;
+    if(dir&&n===i)return;
+    list.classList.toggle('back',dir<0);
+    if(dir){slides[i].classList.add('off');slides[i].classList.remove('on')}
+    i=n;slides[i].classList.add('on');slides[i].classList.remove('off');
+    slides.forEach((s,j)=>{s.setAttribute('aria-hidden',j!==i);s.inert=j!==i});
+    cur.textContent=String(i+1).padStart(2,'0');
+    clearTimeout(timer);
+    timer=setTimeout(()=>slides.forEach((s,j)=>{if(j!==i)s.classList.remove('off')}),reduce?0:1000);
+  }
+  function setup(){
+    if(wide.matches){list.classList.add('first');show(i,0);requestAnimationFrame(()=>requestAnimationFrame(()=>list.classList.remove('first')))}
+    else slides.forEach(s=>{s.classList.remove('on','off');s.removeAttribute('aria-hidden');s.inert=false});
+  }
+  document.getElementById('prev').addEventListener('click',()=>show(i-1,-1));
+  document.getElementById('next').addEventListener('click',()=>show(i+1,1));
+  addEventListener('keydown',e=>{
+    if(!wide.matches||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    const r=work.getBoundingClientRect();
+    if(r.top>innerHeight*.5||r.bottom<innerHeight*.5)return;
+    e.preventDefault();
+    const d=e.key==='ArrowRight'?1:-1;show(i+d,d);
+  });
+  if(!reduce)list.addEventListener('pointermove',e=>{
+    const art=slides[i].querySelector('.art'),r=art.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    art.querySelector('.frame img,.frame .mark').style.transform=`translate(${-x*10}px,${-y*8}px) scale(1.03)`;
+    const ins=art.querySelector('.inset');if(ins)ins.style.transform=`translate(${x*16}px,${y*12}px)`;
+  });
+  list.addEventListener('pointerleave',()=>slides.forEach(s=>{s.querySelector('.frame img,.frame .mark').style.transform='';s.querySelector('.inset')?.style.setProperty('transform','')}));
+  wide.addEventListener('change',setup);
+  setup();
+})();
+</script>
 </body></html>
