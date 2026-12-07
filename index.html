@@ -49,17 +49,34 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
 .proj h3{font-size:clamp(44px,5vw,76px);line-height:.95;letter-spacing:-.02em;margin:0 0 18px}
 .proj .desc{margin:0 0 26px;max-width:36ch;color:var(--ink-2);font-size:18px;line-height:1.55}
 .proj .go{display:flex;gap:24px;flex-wrap:wrap;margin:0}
-.art{position:relative;margin:0 clamp(10px,1.6vw,22px) clamp(10px,1.6vw,22px) 0;aspect-ratio:16/10;width:min(calc(100% - clamp(10px,1.6vw,22px)),calc(54svh * 1.6));justify-self:end}
+.proj{grid-template-columns:4fr 8fr}
+.art{position:relative;margin:0 clamp(10px,1.6vw,22px) clamp(10px,1.6vw,22px) 0;aspect-ratio:16/10;width:min(calc(100% - clamp(10px,1.6vw,22px)),calc(62svh * 1.6));justify-self:end}
 .art .plate{position:absolute;inset:0;transform:translate(clamp(10px,1.6vw,22px),clamp(10px,1.6vw,22px));background:#E3CFAA}
-.art .frame{position:absolute;inset:0;overflow:hidden;background:var(--c)}
-.art .frame img{width:100%;height:100%;object-fit:cover;display:block}
-.art .frame.logo{container-type:size;display:grid;align-items:center;padding:0 0 12% 7%;background:linear-gradient(180deg,#3D2F6E 0%,#5E4278 25%,#9F587A 52%,#CE6F75 76%,#E98561 100%)}
-.art .frame.logo .mark{margin:0;font:800 27cqw/1 var(--sans);letter-spacing:-.05em;color:#fff;white-space:nowrap;text-shadow:0 .04em .2em #2a1a4033;will-change:transform;transition:transform .5s var(--ease)}
-.art .frame.logo .mark .o{color:transparent;-webkit-text-stroke:.018em #fff;text-shadow:none}
-.js .proj.on .frame.logo .mark{animation:settle 1.3s var(--ease) .06s backwards}
-.art .inset{position:absolute;right:calc(-1 * clamp(10px,2.4vw,36px));bottom:calc(-1 * clamp(18px,3.2svh,40px));width:var(--w,34%);margin:0;background:var(--paper);padding:6px;box-shadow:0 22px 44px -20px #00000080;will-change:transform}
-.art .inset img{display:block;width:100%;height:auto}
-.art .frame img,.art .inset{transition:transform .5s var(--ease)}
+/* the stage: a project-coloured backdrop, one big screenshot, a small label */
+.art .frame{position:absolute;inset:0;overflow:hidden;background:var(--c);container-type:size}
+.art .shot{position:absolute;left:50%;top:50%;width:var(--sw,82%);height:auto;display:block;border-radius:clamp(6px,.7vw,10px);box-shadow:0 30px 60px -22px #000c,0 10px 24px -14px #0008;transform:translate(-50%,-50%)}
+.art .tag{position:absolute;left:3.2%;top:4.6%;display:flex;align-items:center;gap:10px;margin:0;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#ffffffd9}
+.art .tag i{font-style:normal;color:#ffffff8c;font-variant-numeric:tabular-nums}
+.art .tag .chip{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;flex:none}
+/* Loop: the desktop on its own sunset */
+.s-loop .frame{background:linear-gradient(180deg,#3D2F6E 0%,#5E4278 25%,#9F587A 52%,#CE6F75 76%,#E98561 100%)}
+.s-loop .shot{--sw:82%;top:56%;box-shadow:0 0 0 1px #ffffff59,0 30px 60px -22px #2a1440cc}
+.s-loop .chip{background:#0B0B0C;font:800 9px/.84 var(--sans);letter-spacing:-.04em;color:#fff;text-align:center}
+.s-loop .chip b{display:block;color:transparent;-webkit-text-stroke:.6px #fff;font-weight:800}
+/* Orbit: the graph floating among faint orbits */
+.s-orbit .frame{background:radial-gradient(circle at 50% 50%,#0000 0 17%,#ffffff12 17.2% 17.5%,#0000 17.7% 33%,#ffffff10 33.2% 33.5%,#0000 33.7% 50%,#ffffff0c 50.2% 50.5%,#0000 50.7%),radial-gradient(90% 70% at 50% 40%,#28507F,#1E3A5F 60%,#152B47)}
+.s-orbit .shot{--sw:80%;top:54%}
+.s-orbit .chip{background:#fff}
+.s-orbit .chip img{width:20px;height:20px}
+/* Query: a spreadsheet grid, the builder rising out of it */
+.s-query .frame{background:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/100% 7.5cqh,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/12.5cqw 100%,linear-gradient(160deg,#0E7A58,#0a6b4d 55%,#07503A)}
+.s-query .shot{--sw:58%;top:12%;left:auto;right:7%;transform:none;border-radius:10px 10px 0 0}
+.s-query .chip{background:#F4F1EA;color:#0a6b4d;font:700 14px/1 ui-monospace,Menlo,monospace;width:auto;padding:0 8px;letter-spacing:0;text-transform:none}
+/* Going dark: the map as a lit screen at sea */
+.s-dark .frame{background:radial-gradient(#ffffff26 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(70% 60% at 30% 110%,#E0A04A33,transparent 70%),linear-gradient(180deg,#0F3446,#1A4A5E)}
+.s-dark .shot{--sw:86%;top:55%;box-shadow:0 0 0 1px #8FD3E640,0 30px 60px -22px #000}
+.s-dark .chip{background:#8FD3E6}
+.s-dark .chip svg{width:20px;height:20px}
 
 /* desktop with JS: slides share one spot; the art changes in layers while the text stays put */
 @media(min-width:761px){
@@ -69,21 +86,28 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
 .js .proj.on{z-index:2}
 .js .proj.off{z-index:1}
 .js .proj.off .text{opacity:0;transition:opacity .2s}
-.js .proj.on .plate{animation:plate .9s var(--ease) both}
-.js .proj.on .frame{animation:wipe .95s var(--ease) .06s both}
-.js .proj.on .frame img{animation:settle 1.3s var(--ease) .06s backwards}
-.js .proj.on .inset{animation:chip .8s var(--ease) .4s backwards}
+.js .proj.on .plate{animation:hold .9s both}
+.js .proj.on .frame{animation:wipe .9s cubic-bezier(.76,0,.24,1) both}
+.js .proj.on .shot{animation:shotin 1.05s var(--ease) .28s both}
+.js .proj.on .tag{animation:up .6s var(--ease) .55s both}
+.js .proj.off .shot{animation:shotout .9s cubic-bezier(.76,0,.24,1) both}
 .js .proj.on .text>*{animation:up .6s var(--ease) both}
 .js .proj.on .text>:nth-child(2){animation-delay:.06s}.js .proj.on .text>:nth-child(3){animation-delay:.12s}.js .proj.on .text>:nth-child(4){animation-delay:.18s}
 .js .back .proj.on .frame{animation-name:wipeback}
-.js .first .proj.on *{animation:none!important}
+.js .first .proj.on *,.js .first .proj.on{animation:none!important}
 }
+/* the backdrop is wiped in from the side you're heading to; the screenshot follows it in */
 @keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 @keyframes wipeback{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes plate{from{transform:translate(0,0);opacity:0}}
-@keyframes chip{from{opacity:0;transform:translateY(22px)}}
+@keyframes shotin{from{translate:calc(var(--d,1) * 14cqw) 0;opacity:0}}
+@keyframes shotout{to{translate:calc(var(--d,1) * -10cqw) 0;opacity:.2}}
+@keyframes hold{from,to{opacity:0}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
-.hint{margin:clamp(28px,4svh,44px) 0 0;font-size:14px;color:var(--ink-2)}
+.index{list-style:none;margin:clamp(28px,4svh,44px) 0 0;padding:16px 0 0;display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--line)}
+.index button{display:flex;align-items:baseline;gap:10px;padding:4px 0;border:0;font:500 15px/1.2 var(--sans);color:var(--ink-2);cursor:pointer;background:linear-gradient(var(--amber),var(--amber)) 0 100%/0 1.5px no-repeat;transition:color .2s,background-size .4s var(--ease)}
+.index button span{font:400 18px/1 var(--serif);font-variant-numeric:tabular-nums}
+.index button:hover{color:var(--ink)}
+.index button[aria-current="true"]{color:var(--ink);background-size:100% 1.5px}
 
 /* phones and no-JS: a simple stack */
 @media(max-width:760px){
@@ -94,21 +118,23 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
 .hero-plate{transform:translate(-10px,10px)}
 .intro{grid-column:1;grid-row:3;margin-top:26px}
 .replay{grid-column:1;grid-row:4;justify-self:start;margin-top:20px}
-.ctrl,.count,.hint{display:none}
+.ctrl,.count,.index{display:none}
 .work-head{margin-bottom:24px}
 .work-head h2{white-space:normal}
 .art{width:auto;justify-self:stretch}
 .slides{display:grid;gap:56px}
 .proj{grid-template-columns:1fr;gap:22px}
 .proj .text{order:0}
-.art{margin-bottom:34px}
-.art .inset{right:6px;bottom:-30px}
+.art{margin-bottom:14px}
+.proj{grid-template-columns:1fr}
+.art .tag{font-size:10px;gap:8px}.art .tag .chip{width:24px;height:24px;border-radius:6px}
+.s-loop .shot{--sw:74%;top:59%}.s-orbit .shot{--sw:74%;top:58%}.s-query .shot{top:20%;--sw:62%}.s-dark .shot{--sw:80%;top:58%}
 }
-html:not(.js) .ctrl,html:not(.js) .count,html:not(.js) .hint{display:none}
+html:not(.js) .ctrl,html:not(.js) .count,html:not(.js) .index{display:none}
 html:not(.js) .slides{display:grid;gap:72px}
 
 @media(prefers-reduced-motion:reduce){
-.art .frame img,.art .inset{transition:none}
+.art .shot,.art .tag{transition:none}
 .js .proj *{animation:none!important}
 }
 </style>
@@ -142,7 +168,7 @@ html:not(.js) .slides{display:grid;gap:72px}
 
 <ul class="slides" id="slides" aria-live="polite">
 <li class="proj" style="--c:#1E3A5F">
-<figure class="art"><div class="plate"></div><div class="frame"><img src="cards/orbit.svg" alt="Orbit's map: you in the centre, with people and companies on rings around you"></div><figure class="inset" style="--w:40%"><img src="orbit/shots/map.webp" alt="Orbit's network graph: Alex in the middle, linked to people at Microsoft, Stanford and Deloitte" loading="lazy"></figure></figure>
+<figure class="art s-orbit"><div class="plate"></div><div class="frame"><img class="shot" src="orbit/shots/map.webp" alt="Orbit's network graph: one person in the middle, linked to people at Microsoft, Stanford and Deloitte"><p class="tag" aria-hidden="true"><span class="chip"><img src="orbit/orbit-mark.svg" alt=""></span>Orbit <i>01 / 04</i></p></div></figure>
 <div class="text">
 <p class="kind">Web app, JavaScript</p>
 <h3>Orbit</h3>
@@ -151,7 +177,7 @@ html:not(.js) .slides{display:grid;gap:72px}
 </div>
 </li>
 <li class="proj" style="--c:#0a6b4d">
-<figure class="art"><div class="plate"></div><div class="frame"><img src="cards/query.svg" alt="Query: a spreadsheet grid behind a question and its answer" loading="lazy"></div><figure class="inset" style="--w:30%"><img src="query-shots/ask.png" alt="Query building a question: total sales by month, with the SQL it writes and the answer table" loading="lazy"></figure></figure>
+<figure class="art s-query"><div class="plate"></div><div class="frame"><img class="shot" src="query-shots/ask.png" alt="Query building a question: total sales by month, with the SQL it writes" loading="lazy"><p class="tag" aria-hidden="true"><span class="chip">Q;</span>Query <i>02 / 04</i></p></div></figure>
 <div class="text">
 <p class="kind">Data tool, JavaScript and DuckDB</p>
 <h3>Query</h3>
@@ -159,8 +185,8 @@ html:not(.js) .slides{display:grid;gap:72px}
 <p class="go"><a class="ln" href="query.html">View project</a><a class="ln" href="https://github.com/westons-hub/query">Code</a></p>
 </div>
 </li>
-<li class="proj" style="--c:#0b2633">
-<figure class="art"><div class="plate"></div><div class="frame"><img src="cards/going-dark.svg?v=2" alt="Night-time satellite detections of fishing boats off Argentina" loading="lazy"></div><figure class="inset" style="--w:40%"><img src="going-dark/map.png" alt="Map of boat detections along Argentina's 200-mile line" loading="lazy"></figure></figure>
+<li class="proj" style="--c:#123B4E">
+<figure class="art s-dark"><div class="plate"></div><div class="frame"><img class="shot" src="going-dark/map.png" alt="Two maps off Argentina: lit squid boats along the 200-mile line, and where their transponders went quiet" loading="lazy"><p class="tag" aria-hidden="true"><span class="chip"><svg viewBox="0 0 24 24" fill="#0B0B0C" aria-hidden="true"><path d="M2 14.5h20l-2.6 4.5H5.2z"/><rect x="6" y="9.5" width="6.5" height="5" rx=".6"/><rect x="7.3" y="10.8" width="1.8" height="1.6" fill="#8FD3E6"/><rect x="10" y="10.8" width="1.6" height="1.6" fill="#8FD3E6"/><path d="M15.6 14.5V4.5" stroke="#0B0B0C" stroke-width="1.4" stroke-linecap="round"/><path d="M15.6 5.5l5.4 5.2" stroke="#0B0B0C" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg></span>Going dark <i>03 / 04</i></p></div></figure>
 <div class="text">
 <p class="kind">Research, satellite data</p>
 <h3>Going dark at the line</h3>
@@ -169,7 +195,7 @@ html:not(.js) .slides{display:grid;gap:72px}
 </div>
 </li>
 <li class="proj" style="--c:#3E2B63">
-<figure class="art"><div class="plate"></div><div class="frame logo"><p class="mark" role="img" aria-label="Loop"><span class="o">LO</span>OP</p></div><figure class="inset" style="--w:40%"><img src="loop/01-hero-mission-control.jpg" alt="Loop on a Mac desktop: the time, assignments, today's classes, progress rings and the weather over a sunset background" loading="lazy"></figure></figure>
+<figure class="art s-loop"><div class="plate"></div><div class="frame"><img class="shot" src="loop/01-hero-mission-control.jpg" alt="Loop on a Mac desktop: the time, assignments, today's classes, progress rings and the weather over a sunset background" loading="lazy"><p class="tag" aria-hidden="true"><span class="chip"><span><b>LO</b>OP</span></span>Loop <i>04 / 04</i></p></div></figure>
 <div class="text">
 <p class="kind">Your desktop, organized</p>
 <h3>Loop</h3>
@@ -178,7 +204,7 @@ html:not(.js) .slides{display:grid;gap:72px}
 </div>
 </li>
 </ul>
-<p class="hint">Use the arrows, or the ← and → keys.</p>
+<ol class="index" id="index" aria-label="All projects"><li><button type="button"><span>01</span>Orbit</button></li><li><button type="button"><span>02</span>Query</button></li><li><button type="button"><span>03</span>Going dark</button></li><li><button type="button"><span>04</span>Loop</button></li></ol>
 </div>
 </section>
 
@@ -312,19 +338,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const mm=gsap.matchMedia();
   mm.add('(min-width:761px)',()=>{
-    // The photo leans toward the pointer (desktop only); the plate moves the other way, for depth.
     const hero=$('.open');
-    const xTo=gsap.quickTo(img,'xPercent',{duration:.8,ease:'power3'}),yTo=gsap.quickTo(img,'yPercent',{duration:.8,ease:'power3'});
-    const px=gsap.quickTo(plate,'xPercent',{duration:1,ease:'power3'}),py=gsap.quickTo(plate,'yPercent',{duration:1,ease:'power3'});
-    const move=e=>{if(!settled)return;const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;xTo(-x*3);yTo(-y*3);px(x*2.5);py(y*2.5)};
-    const leave=()=>{xTo(0);yTo(0);px(0);py(0)};
-    hero.addEventListener('pointermove',move);hero.addEventListener('pointerleave',leave);
     // First scroll: the photo, its plate and the two lines of the name drift at different speeds. No pinning.
     const lines=name.querySelectorAll('.line');
     const drift=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}})
       .to(photo,{yPercent:-16,ease:'none'},0).to(plate,{yPercent:-9,ease:'none'},0)
       .to(lines[0],{xPercent:-5,ease:'none'},0).to(lines[1],{xPercent:4,ease:'none'},0).to(name,{yPercent:-6,ease:'none'},0);
-    return()=>{hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);drift.scrollTrigger?.kill();drift.kill();gsap.set([photo,plate,name,img,...lines],{clearProps:'transform'})};
+    return()=>{drift.scrollTrigger?.kill();drift.kill();gsap.set([photo,plate,name,img,...lines],{clearProps:'transform'})};
   });
 
   // Handoff: "Selected Work" rises behind its masks as the amber rule draws across, then the counter and
@@ -342,14 +362,19 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide=matchMedia('(min-width:761px)');
   document.getElementById('total').textContent=String(slides.length).padStart(2,'0');
   let i=0,timer;
+  const idx=[...document.querySelectorAll('#index button')];
+  idx.forEach((b,j)=>b.addEventListener('click',()=>show(j,j<i?-1:1)));
   function show(n,dir){
     n=(n+slides.length)%slides.length;
     if(dir&&n===i)return;
-    list.classList.toggle('back',dir<0);
+    list.classList.toggle('back',dir<0);list.style.setProperty('--d',dir<0?-1:1);
+    // only the slide we're leaving stays under the new one; anything older is hidden at once
+    slides.forEach((s,j)=>{if(j!==i)s.classList.remove('off')});
     if(dir){slides[i].classList.add('off');slides[i].classList.remove('on')}
     i=n;slides[i].classList.add('on');slides[i].classList.remove('off');
     slides.forEach((s,j)=>{s.setAttribute('aria-hidden',j!==i);s.inert=j!==i});
     cur.textContent=String(i+1).padStart(2,'0');
+    idx.forEach((b,j)=>b.setAttribute('aria-current',j===i));
     clearTimeout(timer);
     timer=setTimeout(()=>slides.forEach((s,j)=>{if(j!==i)s.classList.remove('off')}),reduce?0:1000);
   }
@@ -367,13 +392,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     e.preventDefault();
     const d=e.key==='ArrowRight'?1:-1;show(i+d,d);
   });
-  if(!reduce)list.addEventListener('pointermove',e=>{
-    const art=slides[i].querySelector('.art'),r=art.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    art.querySelector('.frame img,.frame .mark').style.transform=`translate(${-x*10}px,${-y*8}px) scale(1.03)`;
-    const ins=art.querySelector('.inset');if(ins)ins.style.transform=`translate(${x*16}px,${y*12}px)`;
-  });
-  list.addEventListener('pointerleave',()=>slides.forEach(s=>{s.querySelector('.frame img,.frame .mark').style.transform='';s.querySelector('.inset')?.style.setProperty('transform','')}));
   wide.addEventListener('change',setup);
   setup();
 })();
